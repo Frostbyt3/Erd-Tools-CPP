@@ -155,7 +155,7 @@ struct ShopLineupParam {
 };
 
 struct ParamContainer {
-    uint32_t entry_id = __UINT32_MAX__;
+    uint32_t entry_id = UINT32_MAX;
     void* param_entry = nullptr;
 };
 
@@ -165,25 +165,25 @@ struct MenuCommonParamParamContainer {
 
 struct ActionButtonParamParamContainer {
     void* pad = nullptr;
-    uint32_t entry_id = __UINT32_MAX__;
+    uint32_t entry_id = UINT32_MAX;
     ActionButtonParam* param_entry = nullptr;
 };
 
 struct EquipParamWeaponParamContainer {
-    uint32_t EquipParamWeaponEntryId = __UINT32_MAX__;
+    uint32_t EquipParamWeaponEntryId = UINT32_MAX;
     EquipParamWeapon* EquipParamWeaponEntry = nullptr;
-    uint32_t EquipParamWeaponEntryRawId = __UINT32_MAX__;
-    uint32_t EquipParamReinforceEntryId = __UINT32_MAX__;
+    uint32_t EquipParamWeaponEntryRawId = UINT32_MAX;
+    uint32_t EquipParamReinforceEntryId = UINT32_MAX;
     ReinforceParamWeapon* EquipParamReinforceEntry = nullptr;
     uint32_t unk = 0;
     uint64_t buffer = 0;
 };
 
 struct EquipParamProtectorParamContainer {
-    uint32_t EquipParamProtectorEntryId = __UINT32_MAX__;
+    uint32_t EquipParamProtectorEntryId = UINT32_MAX;
     EquipParamProtector* EquipParamProtectorEntry = nullptr;
-    uint32_t EquipParamProtectorEntryRawParamId = __UINT32_MAX__;
-    uint32_t EquipParamReinforceEntryId = __UINT32_MAX__;
+    uint32_t EquipParamProtectorEntryRawParamId = UINT32_MAX;
+    uint32_t EquipParamReinforceEntryId = UINT32_MAX;
     void* EquipParamReinforceEntry = nullptr;
     uint32_t unk = 0;
     uint64_t buffer = 0;

@@ -90,7 +90,7 @@ void FeHook::EnableLootPrefs() {
 void FeHook::writePoiseToBossBar() {
     CSFeManImp* feMan = *main_mod->Hook.FeMan->CSFeMan;
     for (int i = 0; i < BOSS_CHR_ARRAY_LEN; i++) {
-        if (feMan->bossHpBars[i].bossHandle != __UINT64_MAX__) {
+        if (feMan->bossHpBars[i].bossHandle != UINT64_MAX) {
             ChrIns* chrIns = main_mod->Hook.GetChrInsFromHandleFunc(*main_mod->Hook.WorldChrManIns,
                                                                     &feMan->bossHpBars[i].bossHandle);
             if (chrIns == nullptr) continue;
@@ -113,7 +113,7 @@ void FeHook::writePoiseToBossBar() {
 void FeHook::writePoiseToEntityBar() {
     CSFeManImp* feMan = *main_mod->Hook.FeMan->CSFeMan;
     for (int i = 0; i < ENTITY_CHR_ARRAY_LEN; i++) {
-        if (feMan->entityHpBars[i].entityHandle != __UINT64_MAX__) {
+        if (feMan->entityHpBars[i].entityHandle != UINT64_MAX) {
             ChrIns* chrIns = main_mod->Hook.GetChrInsFromHandleFunc(*main_mod->Hook.WorldChrManIns,
                                                                     &feMan->entityHpBars[i].entityHandle);
             if (chrIns == nullptr) continue;

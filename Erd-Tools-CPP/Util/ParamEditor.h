@@ -257,7 +257,8 @@ void ParamEditor<T>::AddNewParams() {
            paramSize - _paramHeader->StringOffset);
 
     printf("SpEffectParam: %p\n", _paramResCap);
-    Param = std::vector<uint8_t>(newParam); //Just putting it as a static variable, so I can debug in CE
+    static std::vector<uint8_t> Param; // Retain the reconstructed param for debugging.
+    Param = std::move(newParam);
 
     //    std::ofstream wf("G:\\Steam\\steamapps\\common\\ELDEN RING\\Game\\mods\\SpEffectParam.param", std::ios::out | std::ios::binary);
     //    wf.write((char*)Param.data(), newParamSize);

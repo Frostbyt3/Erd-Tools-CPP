@@ -160,10 +160,13 @@ bool ErdHook::FindNeededSignatures() {
 }
 
 void ErdHook::ChangeExtension() {
-    if (_saveExtension) {
-        const wchar_t* newExt = (L"." + _extension).c_str();
-        memcpy(_saveExtension, newExt, 8);
+    if (!_saveExtension || _extension.size() != 3) {
+        return;
     }
+
+    // The game stores a dot and three characters in this slot.
+    const std::wstring newExt = L"." + _extension;
+    memcpy(_saveExtension, newExt.data(), newExt.size() * sizeof(wchar_t));
 }
 
 void ErdHook::debugPrint() {
